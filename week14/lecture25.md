@@ -4,8 +4,9 @@ layout: lecture
 tags:
   - python
   - workflows
+  - llms
 description: >-
-  This week we talked about making things reusable.
+  This week we talked about making things reusable, and about what AI tools do to your charts.
 date: 2026-11-30
 ---
 
@@ -15,6 +16,8 @@ This week we will focus on how to "put it all together" and turn your
 visualization experiments into systems and workflows.
 
 We will focus on Python for the time being.
+
+Then: what AI tools do (and don't do) for your charts, with your own project as the test case.
 
 ---
 
@@ -313,6 +316,67 @@ Let's try it out!
 $ pip install --user cookiecutter
 $ cookiecutter gh:audreyr/cookiecutter-pypackage
 ```
+
+---
+
+# AI Tools and Your Charts
+
+---
+
+## You're Using Them
+
+Now that you've got a deployed app and real data, let's look hard at one of the tools you're probably using to build it.
+
+Many of you are probably using ChatGPT, Claude, Copilot and friends to write plotting code. That's allowed in this class, within limits -- see [the policy in the syllabus](../syllabus.html). So let's talk about using them _well_.
+
+These tools are very good at producing a chart that _runs_. They are much less good at producing a chart that's _right_.
+
+---
+
+## Try It (10 minutes)
+
+With your group:
+
+1. Give an LLM the column names of your dataset and ask it for a Streamlit chart that answers a question you care about.
+2. Run what it gives you.
+3. Now critique it, using what we've learned this semester:
+
+- Does it actually answer the question?
+- **Are the numbers right?** Check one or two against pandas yourself.
+- Did it invent a column, or a unit, or a fact?
+- Is the title a sentence that says something? Are the axes labeled, with units?
+- If it's a map: is it a rate, or a population map?
+- Do the colors pass 3:1 ([WCAG non-text contrast](https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html))? Is color the only encoding?
+- What does it sound like in maidr?
+
+---
+
+## What We Usually Find
+
+Some of the most common problems:
+
+- Default colors and default titles ("Square Footage by Agency Name")
+- Axes that start somewhere misleading, or a log scale nobody asked for
+- A plausible-looking aggregation that's subtly wrong (a mean of means, a sum that should be a count)
+- Confident text about the data that the data doesn't support
+- Nothing at all for accessibility
+
+None of these throw an error. You have to _look_.
+
+---
+
+## Our Policy, in Practice
+
+From [the syllabus](../syllabus.html): LLMs are for brainstorming, getting started, and improving your writing -- not the main source of your work. If you use one, you need to include:
+
+- **Which LLM, and when** you used it
+- **The prompt** you gave it
+- **Your validation plan** -- for code, your own tests showing it does what you think, and a few sentences on how those tests relate to the prompt
+- **Which parts** are AI-generated, clearly marked
+
+For your final project, put this in your **About** tab, or in a `LLM_USAGE.md` in your repo.
+
+Honestly? Writing the validation plan is how you'll catch the mistakes in the last slide.
 
 ---
 

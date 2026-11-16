@@ -6,11 +6,9 @@ tags:
   - final-project
   - deployment
   - presentations
-  - llms
 description: >-
-  A workshop: turning your project into a Streamlit app for the public,
-  deploying it before you leave today, planning your presentation and video,
-  and taking a hard look at what AI tools do to your charts.
+  A workshop: forming final project groups, turning your project into a Streamlit app for the public,
+  deploying it before you leave today, and planning your presentation and video.
 date: 2026-11-16
 ---
 
@@ -18,11 +16,30 @@ date: 2026-11-16
 
 For the rest of today, we're going to build.
 
-1. **From notebook to app** -- a template you can steal
-2. **Deploy it today** -- every group leaves with a URL
-3. **Presenting your work** -- five minutes, and a video
-4. **AI tools and your charts** -- what they get wrong, and our policy
+1. **Form your groups** -- and pick your data
+2. **From notebook to app** -- a template you can steal
+3. **Deploy it today** -- every group leaves with a URL
+4. **Presenting your work** -- ten minutes, a video, and feedback
 5. **Group time**
+
+---
+
+# Form Your Groups
+
+---
+
+## Groups: 3-4 People, Your Choice
+
+1. **Pitch** (one sentence each): your Part One dataset, and the question you found most interesting in it.
+2. **Find your people.** Groups of 3 or 4. Shared interest in a dataset or a question is a great reason to team up.
+3. **Pick one dataset** for Parts Two and Three. (Combining datasets is fine, if you can say why.)
+4. **Sign up as a group on Canvas** before you leave.
+5. **Clear your dataset with me or Yilin.**
+
+Not finding a group? Come find us. Nobody gets left out.
+
+note:
+balance stragglers at the end.  a group of 2 is better than a group of 5.
 
 ---
 
@@ -182,15 +199,17 @@ Still stuck? Grab one of us.
 
 ---
 
-## Five Minutes Is Not Very Long
+## Eight Minutes Is Not Very Long
 
-On December 7, each group gets **five minutes**. Here's a shape that works:
+On December 7, each group gets **8 minutes to present, plus 2 minutes of Q&A**. Here's a shape that works:
 
-1. **The point** (30 seconds) -- your one sentence. Say it first!
-2. **The data** (30 seconds) -- what it is, where it came from, who it's for
-3. **The story** (2 minutes) -- walk through your Story tab, then show one thing in Explore
-4. **One decision** (1 minute) -- something from your Part 1 notebook that you changed for the public, and why. Stumbling blocks count!
-5. **What's next** (30 seconds) -- what you'd do with more time
+1. **The point** (1 minute) -- your one sentence. Say it first!
+2. **The data** (1 minute) -- what it is, where it came from, who it's for
+3. **The story** (3 minutes) -- walk through your Story tab, then show one or two things in Explore
+4. **One decision** (2 minutes) -- something from your Part 1 notebook that you changed for the public, and why. Stumbling blocks count!
+5. **What's next** (1 minute) -- what you'd do with more time
+
+Then **2 minutes of questions**. We'll keep time, and we'll cut you off at 8!
 
 Don't show code. Don't read the screen to us.
 
@@ -211,14 +230,30 @@ the "one decision" part is my favorite part of these -- seeing the viz-for-self 
 
 ## The Video
 
-Your group also submits a video. The requirements (length, what to cover) are on Canvas.
+Your video is **a recording of your talk**, and your group records it yourselves. Due date is on Canvas.
 
+- Do a full run-through and record it: Zoom, or any screen recorder, with your voices over the app
+- That's also your practice run -- and your backup, if the live demo goes wrong on the 7th
 - Show the **app**, not slides about the app
-- Record your screen and talk over it -- the same shape as the presentation works fine
 - **Turn on captions**, and fix the automatic ones. They will get your dataset's jargon wrong!
 - Watch it once all the way through before you submit it
 
 Remember: we're about to spend a whole class on accessibility. Your video is part of your project, too.
+
+---
+
+## Giving Feedback on December 7
+
+Each of you will be assigned **three other groups**. During their talks, you'll fill out a short feedback form (link on Canvas, once groups are set).
+
+Good feedback is specific:
+
+- What did you think their one sentence was? Did it match theirs?
+- Was there a moment you got lost?
+- One thing that worked, and one thing you'd change
+- Did anything depend on color alone, or on seeing the screen?
+
+Ask questions in Q&A, too -- it's the best validation they'll get.
 
 ---
 
@@ -232,74 +267,18 @@ With your group:
 
 ---
 
-# AI Tools and Your Charts
-
----
-
-## You're Using Them
-
-Many of you are probably using ChatGPT, Claude, Copilot and friends to write plotting code. That's allowed in this class, within [the policy in the syllabus](../syllabus.html). So let's talk about using them _well_.
-
-These tools are very good at producing a chart that _runs_. They are much less good at producing a chart that's _right_.
-
----
-
-## Try It (10 minutes)
-
-With your group:
-
-1. Give an LLM the column names of your dataset and ask it for a Streamlit chart that answers a question you care about.
-2. Run what it gives you.
-3. Now critique it, using what we've learned this semester:
-
-- Does it actually answer the question?
-- **Are the numbers right?** Check one or two against pandas yourself.
-- Did it invent a column, or a unit, or a fact?
-- Is the title a sentence that says something? Are the axes labeled, with units?
-- If it's a map: is it a rate, or a population map?
-- Do the colors pass 3:1? Is color the only encoding?
-- What does it sound like in maidr?
-
----
-
-## What We Usually Find
-
-Some of the most common problems:
-
-- Default colors and default titles ("Square Footage by Agency Name")
-- Axes that start somewhere misleading, or a log scale nobody asked for
-- A plausible-looking aggregation that's subtly wrong (a mean of means, a sum that should be a count)
-- Confident text about the data that the data doesn't support
-- Nothing at all for accessibility
-
-None of these throw an error. You have to _look_.
-
----
-
-## Our Policy, in Practice
-
-From the syllabus: you can use LLMs, but if you do, you need to include:
-
-- **Which LLM, and when** you used it
-- **The prompt** you gave it
-- **Your validation plan** -- for code, your own tests showing it does what you think, and a few sentences on how those tests relate to the prompt
-
-For your final project, put this in your **About** tab, or in a `LLM_USAGE.md` in your repo.
-
-Honestly? Writing the validation plan is how you'll catch the mistakes in the last slide.
-
----
-
 # Group Time
 
 ---
 
 ## Before You Leave
 
+- [ ] You're in a group, and signed up on Canvas
+- [ ] Your dataset is cleared with me or Yilin
 - [ ] Your group's app is deployed, and you've sent us the URL
 - [ ] You've started swapping in your own data
 - [ ] Your one sentence is written down
 - [ ] You've roughed out who presents which part
-- [ ] If you used an LLM today, you wrote down the prompt
+- [ ] If you used an LLM today, you wrote down the prompt ([syllabus policy](../syllabus.html))
 
-**Next time (November 30):** we go deep on accessibility, and you'll audit your app. Presentations are **December 7**!
+**Next time (November 30):** what AI tools do to your charts, and then we go deep on accessibility and you'll audit your app. Presentations are **December 7**!

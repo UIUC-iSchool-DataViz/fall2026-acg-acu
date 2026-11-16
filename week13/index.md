@@ -30,6 +30,8 @@ examples:
 # Validation, Uncertainty, Small Multiples, and Building for the Public
 
 This week we discussed how to determine if a visualization is effective (and
-for whom!), how to show uncertainty, and how to use small multiples. Then we built our Part 3 apps: every
-group started from a Streamlit template and deployed it to Streamlit Community
-Cloud before leaving. We also planned presentations and videos.
+for whom!), how to show uncertainty, and how to use small multiples. Then we
+formed final project groups and built our Part 3 apps: every group started from
+a Streamlit template and deployed it to Streamlit Community Cloud before
+leaving. We also planned presentations (8 minutes plus Q&A), videos, and peer
+feedback.

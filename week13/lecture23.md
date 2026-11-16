@@ -13,27 +13,9 @@ date: 2026-11-16
 
 ## Validation
 
-How do you know your visualization is actually useful? Is it...
+How do you know your visualization is actually useful? Is it more comprehensive, more revealing, more pleasant, or faster -- and more than _what_?
 
-- More comprehensive or contextual
-- More revealing or educational
-- More fun or pleasant to use
-- More efficient or fast
-
-notes:
-What do we even mean "more than"? More than what?
-
-More than just looking at numbers?
-
-More than a previous visualization?
-
-More than the state of the art?
-
----
-
-## Validation
-
-Why is validating a visualization important?
+Why bother checking?
 
 1.  The design space is huge
 1.  Most designs are ineffective
@@ -41,6 +23,8 @@ Why is validating a visualization important?
 1.  The "quality" of a visualization is subjective
 
 notes:
+"more than" what? Than just looking at numbers?  Than a previous visualization?  Than the state of the art?
+
 Can you all think of a user experience that drives you nuts in your daily life? A pointless button in your email? A door that opens the wrong way? A noisy piece of machinery?
 
 ---
@@ -54,8 +38,12 @@ What can a visualization designer get wrong?
 - Represent the data in a visually confusing way
 - The software is too laggy or difficult to use in a practical setting
 
+These four are the levels of Tamara Munzner's ["nested model"](https://doi.org/10.1109/TVCG.2009.111) (IEEE TVCG, 2009): domain, data abstraction, visual encoding, and algorithm. A mistake at an outer level breaks everything inside it.
+
 notes:
 Any other ideas?
+
+The next three slides (methods of validation) are adapted from the same paper, which pairs each level with ways to check it.  Also in Munzner's book, Visualization Analysis & Design (2014), ch. 4.
 
 ---
 
@@ -95,27 +83,30 @@ After publishing your visualization:
 notes:
 This is especially valuable if you expect to have to make more than one visualization in your life. Building intuition for what works and what doesn't is a large part of the career success of a visualization designer.
 
-The Advanced Visualization Lab interacts with audiences through lab demos and conference talks regularly to collect this kind of feedback.
-
-**we'll be getting a talk from the head of the AVL in week 13**
+In my lab (the Advanced Visualization Lab), we get this kind of feedback all the time, through lab demos and conference talks.
 
 ---
 
-## Example informal Validation: AVL
+## Example Informal Validation: My Lab
 
 <img src="images/inf_val.jpg" width="800"/>
 
-notes: here is an example of an informal validataion that the AVL does a lot of.
+In the Advanced Visualization Lab, we screen our films for audiences and ask what they learned -- not just what they liked.
 
-Here the data visualizers are doing a showing of their movie and asking audiences for feedback - both on what they liked and didn't like, but also on what they learned.
+notes: this is the kind of informal validation we do a lot of in the AVL.
+
+we show the movie, then ask for feedback -- what worked and what didn't, but also what people actually learned from it.
 
 ---
 
 ## Validation in Final Project
 
-Your peers will ask you questions in the Open Discussion Forum.
+Presentations on December 7 are your validation study.
 
-Try to understand what is working for them and what is not. It will help hone your instincts.
+- Each of you will be assigned **three other groups**, and you'll fill out a short feedback form during their talks.
+- Every group gets **two minutes of Q&A**.
+
+When you get your feedback, try to understand what is working for people and what is not. It will help hone your instincts.
 
 ---
 
@@ -137,9 +128,10 @@ We'll go _much_ deeper on accessibility on November 30. For now, keep it in the 
 
 ## Final Project Check-in
 
-- Groups should be set. If you're not in one, come talk to me after class!
+- **We're forming groups today**, right after the break: 3-4 people, your choice.
 - **Part Three is a Streamlit app, deployed on [Streamlit Community Cloud](https://streamlit.io/cloud).** See last week's slides and the `week12/streamlit/` examples.
-- Presentations are on **December 7**, our last class -- five minutes per group.
+- Presentations are on **December 7**, our last class: **8 minutes per group, plus 2 minutes of Q&A**.
+- Your group **records its own talk**, and that recording is your video.
 - Due dates for each part are on Canvas.
 
 ---
@@ -159,8 +151,7 @@ Pretty much every number you plot has some uncertainty in it:
 
 If you don't show it, people will assume your numbers are exact. And they'll read differences into noise.
 
-note:
-reading for this: FDV ch 16, visualizing uncertainty -- https://clauswilke.com/dataviz/visualizing-uncertainty.html
+Reading: FDV, [Visualizing uncertainty](https://clauswilke.com/dataviz/visualizing-uncertainty.html).
 
 ---
 
@@ -170,7 +161,7 @@ reading for this: FDV ch 16, visualizing uncertainty -- https://clauswilke.com/d
 
 Same data, four different intervals. Two are about how sure we are of the _average_; two are about how spread out the _data_ is.
 
-**Always say what your error bars are.**
+**Always say what your error bars are.** (Even researchers misread them: Cumming, Fidler & Vaux, ["Error bars in experimental biology"](https://doi.org/10.1083/jcb.200611141), _J. Cell Biology_, 2007.)
 
 note:
 also note the mean +/- sd one goes negative -- negative square feet!  that's a hint that mean/sd is the wrong summary for this data.
@@ -181,7 +172,7 @@ also note the mean +/- sd one goes negative -- negative square feet!  that's a h
 
 - **Show the distribution** -- box plots, violins, strips of points. Let people see the spread.
 - **Gradients and bands** -- fade the interval out instead of a hard edge.
-- **Hypothetical outcome plots** -- animate through plausible outcomes. People are better at "how often" than "what's a 95% interval."
+- **Hypothetical outcome plots** -- animate through plausible outcomes. People are better at "how often" than "what's a 95% interval." (Hullman, Resnick & Adar, ["Hypothetical Outcome Plots Outperform Error Bars and Violin Plots..."](https://doi.org/10.1371/journal.pone.0142444), _PLOS ONE_, 2015.)
 - **Words** -- "between 12,000 and 15,000 square feet." Seriously! Especially for the public.
 
 ---
@@ -213,13 +204,18 @@ Six colors, lines crossing everywhere, and you're bouncing back and forth to the
 
 ![](images/small_multiples.png)
 
-One little chart per group, same scale, same position. Your eye compares _shapes_, no decoding required.
+One little chart per group, same scale, same position. Your eye compares _shapes_, no decoding required. (The name comes from Edward Tufte, _Envisioning Information_, 1990. See also FDV, [Multi-panel figures](https://clauswilke.com/dataviz/multi-panel-figures.html).)
 
 ```python
-alt.Chart(df).mark_line().encode(x="Decade:O", y="Buildings:Q").properties(
+df["Decade"] = df["Year Constructed"] // 10 * 10   # not in the CSV!
+by_decade = df.groupby(["Agency Name", "Decade"]).size().reset_index(name="Buildings")
+
+alt.Chart(by_decade).mark_line().encode(x="Decade:O", y="Buildings:Q").properties(
     width=180, height=100
-).facet(facet="Agency:N", columns=3)
+).facet(facet="Agency Name:N", columns=3)
 ```
+
+(In the notebook, `df` is already cut down to the six agencies with the most buildings.)
 
 ---
 
@@ -246,9 +242,9 @@ So, sometimes, the accessible choice is also a _library_ choice.
 
 ---
 
-## Example: Uncertainty and Small Multiples
+## On Your Own: Uncertainty and Small Multiples
 
-`uncertainty_small_multiples.ipynb` -- building inventory, one more time:
+Everything in this section is in `uncertainty_small_multiples.ipynb`, with the code -- go through it this week:
 
 - bar chart of means, then means with confidence intervals
 - four kinds of error bars, computed by hand
@@ -258,14 +254,17 @@ So, sometimes, the accessible choice is also a _library_ choice.
 
 Bonus lesson in there: putting several vega-lite `errorbar` charts on the same data into one `hconcat` currently computes the _wrong_ intervals, silently. Check your charts against numbers you computed yourself!
 
+note:
+not walking through this in class -- we need the time for groups and deploying.  the figures on the previous slides came from it.
+
 ---
 
-## After the Break: Build Your Viz for the Public
+## After the Break: Groups, Then Build
 
-After the break, we build. Every group starts from a Streamlit template, and leaves today with a deployed app.
+Right after the break, we form groups. Then every group starts from a Streamlit template, and leaves today with a deployed app.
 
 While you're on break:
 
-- Make sure somebody in your group has a GitHub account
-- Pull up your group's dataset (or API!)
-- Start thinking about your one-sentence story
+- Pull up your Part One dataset, and be ready to pitch it in one sentence
+- Look around for people whose data (or questions) you like
+- Make sure you have a GitHub account

@@ -206,6 +206,11 @@ So everything you know about marks, encodings, transforms and selections still a
 ```json
 {
   "data": {"url": "building_inventory.csv"},
+  "transform": [
+    {"filter": "datum['Year Constructed'] > 0"},
+    {"calculate": "floor(datum['Year Constructed'] / 10) * 10",
+     "as": "Decade"}
+  ],
   "mark": "bar",
   "encoding": {
     "x": {"field": "Decade", "type": "ordinal"},
@@ -218,11 +223,17 @@ So everything you know about marks, encodings, transforms and selections still a
 ```python
 import altair as alt
 
-alt.Chart(df).mark_bar().encode(
+alt.Chart(df).transform_filter(
+    "datum['Year Constructed'] > 0"
+).transform_calculate(
+    Decade="floor(datum['Year Constructed'] / 10) * 10"
+).mark_bar().encode(
     x="Decade:O",
     y="sum(Square Footage):Q",
 )
 ```
+
+There's no `Decade` column in the CSV -- we compute it, the same way in both.
 
 `"Decade:O"` is shorthand for `{"field": "Decade", "type": "ordinal"}`. The letters are the vega-lite types: `Q`uantitative, `O`rdinal, `N`ominal, `T`emporal.
 
@@ -235,6 +246,7 @@ alt.Chart(df).mark_bar().encode(
 | `"mark": "point"` | `.mark_point()` |
 | `"encoding": {...}` | `.encode(x=..., y=..., color=...)` |
 | `"transform": [{"filter": ...}]` | `.transform_filter(...)` |
+| `"transform": [{"calculate": ..., "as": "Decade"}]` | `.transform_calculate(Decade=...)` |
 | `"params": [{"select": "interval"}]` | `alt.selection_interval()` + `.add_params(...)` |
 | `"layer": [a, b]` | `a + b` |
 | `"hconcat"` / `"vconcat"` | `a \| b` / `a & b` |
@@ -245,6 +257,19 @@ And if you ever want to see what's going on underneath: `chart.to_json()` gives 
 
 note:
 worth actually doing the to_json thing live -- it makes the point that there's nothing magic here.
+
+---
+
+## Our Starting Point
+
+The next few slides all start from a by-decade summary of the building inventory. There's no `Decade` column in the data, so we make one -- in pandas this time, to show the other way:
+
+```python
+df = df[df["Year Constructed"] > 0]
+df["Decade"] = df["Year Constructed"] // 10 * 10
+by_decade = df.groupby("Decade", as_index=False)["Square Footage"].sum()
+by_decade["million_sqft"] = by_decade["Square Footage"] / 1e6
+```
 
 ---
 
@@ -265,7 +290,7 @@ title = alt.Title(
     subtitle="Total square footage of state-owned buildings, by decade",
     anchor="start",
 )
-alt.Chart(df, title=title).mark_bar()...
+alt.Chart(by_decade, title=title).mark_bar()...
 ```
 
 ---
