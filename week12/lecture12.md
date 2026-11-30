@@ -306,7 +306,7 @@ color = alt.condition(alt.datum.Decade == 1960,
 
 Everything that isn't the story goes gray. (FDV: [color as a tool to highlight](https://clauswilke.com/dataviz/color-basics.html#color-as-a-tool-to-highlight); Knaflic ch. 4.)
 
-And: don't make color the _only_ way to find the thing. Here, it's also the tallest bar, and it's also got a label on it. (About 1 in 12 men of Northern European ancestry has red-green color vision deficiency -- [Birch 2012](https://doi.org/10.1364/JOSAA.29.000313). Remember week 3!)
+And: don't make color the _only_ way to find the thing. Here, it's also the tallest bar, and it's also got a label on it. (About 1 in 12 men of European ancestry has red-green color vision deficiency -- [Birch 2012](https://doi.org/10.1364/JOSAA.29.000313). Remember week 3!)
 
 ---
 

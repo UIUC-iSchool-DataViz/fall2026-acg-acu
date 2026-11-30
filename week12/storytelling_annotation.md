@@ -96,7 +96,7 @@ the tallest one, so nobody has to rely on color alone to find it.
 
 (FDV calls this
 [color as a tool to highlight](https://clauswilke.com/dataviz/color-basics.html#color-as-a-tool-to-highlight).
-On not relying on color alone: about 1 in 12 men of Northern European
+On not relying on color alone: about 1 in 12 men of European
 ancestry has red-green color vision deficiency --
 [Birch 2012](https://doi.org/10.1364/JOSAA.29.000313).)
 

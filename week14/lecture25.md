@@ -94,7 +94,7 @@ def make_plot(x, y, suffix = ""):
    plt.loglog(x, y, '-')
    plt.xlabel("Stimulus Amount")
    plt.ylabel("Response Function")
-   plt.savefig("resp%.png" % suffix)
+   plt.savefig(f"resp{suffix}.png")
 make_plot(df['x'], df['y'])
 ```
 
@@ -153,6 +153,33 @@ reinvention and reimplementation.
 
 This can be useful both for the project you're working on _now_ as well as the
 project you'll be working on _in the future_.
+
+---
+
+## Reusability: Your Streamlit App
+
+Your Part 3 app probably has the same chart three times with different columns. Pull it out:
+
+```python
+# charts.py
+import altair as alt
+
+def ranked_bars(df, category, value, title):
+    totals = df.groupby(category, as_index=False)[value].sum()
+    return alt.Chart(totals, title=title).mark_bar().encode(
+        x=alt.X(f"{value}:Q"),
+        y=alt.Y(f"{category}:N", sort="-x", title=None),
+    )
+```
+
+```python
+# app.py
+from charts import ranked_bars
+
+st.altair_chart(ranked_bars(shown, "Agency Name", "Square Footage", title))
+```
+
+Fix the chart once, and it's fixed everywhere. (And totaling in pandas first means the browser gets a dozen rows, not thousands.)
 
 ---
 
@@ -281,24 +308,17 @@ But what if you want to use it in multiple projects? That's where things get a b
 
 ## Libraries: Layout
 
-A basic python package looks something like this:
+A basic Python package looks something like this:
 
 ```
-my_package/setup.py
+my_package/pyproject.toml
 my_package/README.md
-my_package/MANIFEST.in
-my_package/LICENSE
-my_package/requirements.txt
-my_package/my_package/__init__.py
-my_package/my_package/file1.py
-my_package/my_package/...
-my_package/tests/test_mypackage.py
-my_package/tests/...
-my_package/docs/...
-my_package/examples/...
+my_package/src/my_package/__init__.py
+my_package/src/my_package/charts.py
+my_package/tests/test_charts.py
 ```
 
-The important parts here are `setup.py` and the `my_package` subdirectory.
+The important parts here are `pyproject.toml` (the name, version and dependencies) and the `src/my_package` directory (your code). Tests, docs and examples are next, once it's worth it.
 
 ---
 
@@ -306,16 +326,17 @@ The important parts here are `setup.py` and the `my_package` subdirectory.
 
 This sure seems like a lot to keep straight, right?
 
-Fortunately, there's a project that can really help out!
-[Cookiecutter](https://cookiecutter.readthedocs.io/en/latest/) is a templating
-system that has been applied to making it easy to create python packages.
-
-Let's try it out!
+Fortunately, the same tool we've been using all semester does it for you. [`uv`](https://docs.astral.sh/uv/concepts/projects/init/) can create the whole layout:
 
 ```bash
-$ pip install --user cookiecutter
-$ cookiecutter gh:audreyr/cookiecutter-pypackage
+$ uv init --package my_package
+$ cd my_package
+$ uv add pandas altair
 ```
+
+Then, from any other project: `uv add ../my_package` (or a GitHub URL).
+
+Want more structure -- docs, tests, CI? [Cookiecutter](https://cookiecutter.readthedocs.io/en/latest/) templates can generate all of that.
 
 ---
 
@@ -382,6 +403,4 @@ Honestly? Writing the validation plan is how you'll catch the mistakes in the la
 
 ## Next Up
 
-After the break: making all of this _accessible_.
-
-And next week: presentations!
+After the break: making all of this _accessible_. Then: what's happening on December 7.

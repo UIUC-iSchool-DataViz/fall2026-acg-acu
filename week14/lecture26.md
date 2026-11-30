@@ -23,7 +23,7 @@ Today, we're going to fix that. At least a little.
 ## Who Are We Leaving Out?
 
 - **Blind and low-vision readers**, who might use a screen reader, magnification, or a braille display
-- **Color vision deficiencies** -- about 1 in 12 men, and about 1 in 200 women
+- **Color vision deficiencies** -- among people of Northern European ancestry, about 1 in 12 men and 1 in 200 women ([MedlinePlus](https://medlineplus.gov/genetics/condition/color-vision-deficiency/)); less common in most other populations
 - **Motor disabilities** -- people who can't use a mouse, and use a keyboard or a switch instead
 - **Cognitive disabilities** -- people for whom a dense, jargon-heavy chart is a wall
 - **Everybody, sometimes** -- reading on a phone in the sun, a washed-out projector, a broken trackpad
@@ -35,7 +35,9 @@ the last one is the one people forget.  accessibility helps everybody.  have you
 
 ## This Is Also the Law
 
-A 2024 Department of Justice rule under the ADA requires public universities' web content -- including course materials -- to meet [WCAG 2.1, Level AA](https://www.w3.org/WAI/WCAG22/quickref/). For large public entities like the University of Illinois, the compliance date is **April 26, 2027**. ([ADA.gov fact sheet](https://www.ada.gov/resources/2024-03-08-web-rule/))
+A 2024 Department of Justice rule under the ADA requires public universities' web content -- including course materials -- to meet [WCAG 2.1, Level AA](https://www.w3.org/WAI/WCAG21/quickref/). ([ADA.gov fact sheet](https://www.ada.gov/resources/2024-03-08-web-rule/))
+
+The original deadline was April 2026. In April 2026, the DOJ [pushed it back a year](https://www.federalregister.gov/documents/2026/04/20/2026-07663/extension-of-compliance-dates-for-nondiscrimination-on-the-basis-of-disability-accessibility-of-web): for large public entities like the University of Illinois, it's now **April 26, 2027**.
 
 So: if you go on to make dashboards for a state agency, a city, a public university or a public hospital, this is going to be part of your job.
 
@@ -406,6 +408,33 @@ With your group:
 7. **maidr:** swap `render_maidr` in for at least one chart, and explore it with your eyes closed.
 
 Next week at presentations, I'd love to hear one thing you found and fixed.
+
+---
+
+## December 7: Presentations
+
+- **8 minutes per group, plus 2 minutes of Q&A.** We'll keep time.
+- **Wake your app up** before class, and have your recording or screenshots as a backup.
+- **Your video** is your group's own recording of the talk. Captions on, and fixed! Due date is on Canvas.
+- **Feedback:** you're assigned three other groups. Fill out the form (on Canvas) during their talks, and ask them questions.
+- Tell us **one accessibility thing you found and fixed**.
+
+---
+
+## That's the Semester
+
+Where we started: drawing lines, pixel by pixel, and figuring out what color even _is_.
+
+Where we ended up: a deployed app, built for people who have never seen your data -- including people who can't see it at all.
+
+The tools will change. (Several of ours changed _during_ the semester!) The questions won't:
+
+- Who is this for?
+- What do I want them to see?
+- Is it honest?
+- Can everybody use it?
+
+Thank you. See you on the 7th!
 
 ---
 

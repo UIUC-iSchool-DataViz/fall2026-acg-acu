@@ -109,8 +109,9 @@ palette
 # %% [markdown]
 # ### Don't rely on color alone
 #
-# About 1 in 12 men (and about 1 in 200 women) have some form of color
-# vision deficiency. If the _only_ way to tell two lines apart is their
+# Among people of Northern European ancestry, about 1 in 12 men and 1 in 200
+# women have some form of color vision deficiency
+# ([MedlinePlus](https://medlineplus.gov/genetics/condition/color-vision-deficiency/)). If the _only_ way to tell two lines apart is their
 # color, some of your readers can't tell them apart.
 #
 # Here's our spaghetti chart from week 13, limited to three agencies. Then
