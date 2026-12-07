@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+    <style>
+      body { font-family: sans-serif; margin: 0; }
+      .container { margin: auto; width: 500px; }
+      circle { cursor: pointer; stroke: white; stroke-width: 2; }
+      button { font-size: 18px; margin: 8px 4px; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div id="vis"></div>
+      <button id="move">Move to (x2, y2)</button>
+      <button id="reset">Reset</button>
+    </div>
+    <script type="text/javascript">
+      const w = 500, h = 500, margin = 40;
+
+      const dataset = [
+        { x1: 1.0, y1: 3.0, x2: 3.5, y2: 2.0, radius: 10 },
+        { x1: 2.5, y1: 2.0, x2: 0.75, y2: 3.5, radius: 5 },
+        { x1: 3.1, y1: 0.6, x2: 4.1, y2: 3.4, radius: 25 },
+      ];
+
+      const xScale = d3.scaleLinear().domain([0, 4.5]).range([margin, w - margin]);
+      const yScale = d3.scaleLinear().domain([0, 4.0]).range([h - margin, margin]);
+      const color = d3.scaleSequential(d3.interpolateViridis).domain([0, 30]);
+
+      const svg = d3.select("#vis").append("svg")
+        .attr("width", w).attr("height", h)
+        .attr("viewBox", [0, 0, w, h])
+        .attr("role", "img")
+        .attr("aria-label", "Three circles of different sizes; click one to grow it, or press Move to animate them to new positions.");
+
+      svg.append("g")
+        .attr("transform", `translate(0, ${h - margin})`)
+        .call(d3.axisBottom(xScale));
+      svg.append("g")
+        .attr("transform", `translate(${margin}, 0)`)
+        .call(d3.axisLeft(yScale));
+
+      const circles = svg.selectAll("circle")
+        .data(dataset)
+        .join("circle")
+        .attr("cx", d => xScale(d.x1))
+        .attr("cy", d => yScale(d.y1))
+        .attr("r", d => d.radius)
+        .style("fill", d => color(d.radius));
+
+      circles.on("click", (event, d) => {
+        d3.select(event.currentTarget)
+          .transition().duration(500)
+          .attr("r", d.radius * 2);
+      });
+
+      d3.select("#move").on("click", () => {
+        circles.transition().duration(2000)
+          .attr("cx", d => xScale(d.x2))
+          .attr("cy", d => yScale(d.y2));
+      });
+
+      d3.select("#reset").on("click", () => {
+        circles.transition().duration(2000)
+          .attr("cx", d => xScale(d.x1))
+          .attr("cy", d => yScale(d.y1))
+          .attr("r", d => d.radius);
+      });
+    </script>
+  </body>
+</html>
