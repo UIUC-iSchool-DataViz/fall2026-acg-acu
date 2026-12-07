@@ -133,9 +133,7 @@ The easiest way to try D3 is in [Starboard](https://starboard.gg), like we used 
 
 Or, in any HTML page:
 
-```html
-<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
-```
+<pre><code class="html">&lt;script src="https://cdn.jsdelivr.net/npm/d3@7"&gt;&lt;/script&gt;</code></pre>
 
 (D3 version 7 is current. If you find an example online that uses `d3.event`, it's from version 5 or earlier, and it won't work as-is!)
 
